@@ -87,9 +87,15 @@ public class BlancoBeanUtils {
             }
 
             String realType = field.getType().getName();
-            if (BlancoStringUtil.null2Blank(field.getType().getGenerics())
-                    .length() > 0) {
-                realType = realType + field.getType().getGenerics();
+            String generics = BlancoStringUtil.null2Blank(
+                    field.getType().getGenerics()).trim();
+            if (generics.length() > 0) {
+                // BlancoCg versions may return either "String" or
+                // "<String>". Normalize both forms for the type parser below.
+                if (generics.startsWith("<") == false) {
+                    generics = "<" + generics + ">";
+                }
+                realType = realType + generics;
             }
 
             if (isArray == false) {
